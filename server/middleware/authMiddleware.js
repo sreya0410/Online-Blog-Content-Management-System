@@ -18,10 +18,12 @@ const protect = async (req, res, next) => {
       token = req.headers.authorization.split(' ')[1];
 
       // Verify token
-      const decoded = jwt.verify(
-        token,
-        process.env.JWT_SECRET || 'fallback_secret_for_dev_only'
-      );
+      const jwtSecret = process.env.JWT_SECRET ||
+        (process.env.NODE_ENV === 'production' ? null : 'fallback_secret_for_dev_only');
+      if (!jwtSecret) {
+        throw new Error('JWT_SECRET environment variable must be set in production');
+      }
+      const decoded = jwt.verify(token, jwtSecret);
 
       // Find user by ID from token payload and exclude password
       req.user = await User.findById(decoded.id).select('-password');

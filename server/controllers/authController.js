@@ -245,7 +245,8 @@ const forgotPassword = async (req, res, next) => {
     const resetToken = user.getResetPasswordToken();
     await user.save({ validateBeforeSave: false });
 
-    const clientUrl = process.env.CLIENT_URL || 'http://localhost:3000';
+    const rawClientUrl = (process.env.CLIENT_URL || 'http://localhost:3000').split(',')[0].trim();
+    const clientUrl = rawClientUrl.replace(/\/+$/, '');
     const resetUrl = `${clientUrl}/reset-password/${resetToken}`;
 
     const messageText =

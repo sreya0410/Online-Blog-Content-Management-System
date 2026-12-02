@@ -7,7 +7,7 @@ const mongoose = require('mongoose');
 const connectDB = async () => {
   try {
     const conn = await mongoose.connect(process.env.MONGO_URI, {
-      serverSelectionTimeoutMS: 5000, // Timeout after 5 seconds instead of hanging
+      serverSelectionTimeoutMS: 10000, // Allow enough time for cloud cold starts
     });
 
     console.log(`✅ MongoDB Connected successfully: ${conn.connection.host}`);
