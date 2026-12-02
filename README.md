@@ -1,5 +1,9 @@
 # BlogSpace — Online Blog Content Management System
 
+> **Live Application:** [https://online-blog-content-management-syst.vercel.app](https://online-blog-content-management-syst.vercel.app)  
+> **Backend Health Check:** [https://online-blog-content-management-system.onrender.com/api/health](https://online-blog-content-management-system.onrender.com/api/health)  
+> *Note: Hosted on Render's free tier, so the first request after ~15 minutes of inactivity may take 30–50 seconds while the backend wakes up.*
+
 ## 1. Project Introduction
 **BlogSpace (Online Blog CMS)** is a full-stack web application built with the **MERN** stack (**MongoDB, Express.js, React.js, Node.js**). It provides a centralized publishing platform where readers can discover, search, and comment on articles; registered authors can write, save drafts, edit, and publish stories; and administrators can moderate content, organize categories, and oversee registered users through an analytics dashboard.
 
@@ -108,7 +112,8 @@ Online-Blog-CMS/
 │   │   ├── index.css                    # Design tokens, base styles & media queries
 │   │   └── index.js                     # React DOM entry point
 │   ├── .env.example                     # Frontend environment template
-│   └── package.json                     # Frontend dependencies & scripts
+│   ├── package.json                     # Frontend dependencies & scripts
+│   └── vercel.json                      # Vercel SPA rewrite configuration
 │
 ├── server/                              # Node.js & Express.js Backend
 │   ├── config/
@@ -284,3 +289,18 @@ cd server && node tests/e2e_integration.test.js
 # Frontend production build
 cd client && npm run build
 ```
+
+---
+
+## 11. Production Deployment
+
+The live application is deployed across three services:
+
+| Component | Platform | Configuration Summary |
+| :--- | :--- | :--- |
+| **Frontend (React)** | Vercel | Root Directory: `client`, Build: `npm run build`, Output: `build`, SPA routing via `client/vercel.json`, `REACT_APP_API_URL` pointing to Render `/api` |
+| **Backend (Express API)** | Render | Root Directory: `server`, Build: `npm install`, Start: `npm start`, `NODE_ENV=production`, `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL` set to the Vercel domain |
+| **Database** | MongoDB Atlas | Managed cloud cluster connected securely via `MONGO_URI` |
+
+- **Live Frontend:** [https://online-blog-content-management-syst.vercel.app](https://online-blog-content-management-syst.vercel.app)
+- **Live Backend API:** [https://online-blog-content-management-system.onrender.com](https://online-blog-content-management-system.onrender.com)
